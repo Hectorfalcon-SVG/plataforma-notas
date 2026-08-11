@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login</title>
+
+    <!-- ENLACE AL CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+</head>
+<body>
+
+<div class="wrapper">
+
+<form id="loginForm">
+
+    <h1>Login</h1>
+
+    <!-- Correo institucional -->
+    <div class="input-box">
+
+        <input
+            type="email"
+            id="correo"
+            placeholder="Correo institucional"
+            required
+        >
+
+        <i class="bx bxs-user"></i>
+
+    </div>
+
+
+    <!-- Contraseña -->
+    <div class="input-box">
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Contraseña"
+            required
+        >
+
+        <i class="bx bxs-lock-alt"></i>
+
+    </div>
+
+
+    <!-- Recordarme -->
+    <div class="remember">
+
+        <label>
+            <input type="checkbox" id="remember">
+            Recuérdame
+        </label>
+
+    </div>
+
+
+    <!-- Botón -->
+    <button type="submit" class="btn">
+        Login
+    </button>
+
+</form>
+</div>
+
+<script>
+
+    // Detectamos cuando el usuario presiona Login
+    document.getElementById("loginForm").addEventListener("submit", async function(event) {
+
+        // Evita que el formulario recargue la página
+        event.preventDefault();
+
+        // Obtenemos los datos escritos por el usuario
+        const correo = document.getElementById("correo").value.trim();
+        const password = document.getElementById("password").value;
+
+        try {
+
+            // Enviamos correo y contraseña al backend FastAPI
+            const respuesta = await fetch("http://127.0.0.1:8000/api/login", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    correo: correo,
+                    password: password
+                })
+
+            });
+
+
+            // Convertimos la respuesta del backend a JSON
+            const datos = await respuesta.json();
+
+
+            // Si el login fue correcto
+            if (respuesta.ok) {
+
+                // Guardamos los datos del alumno para utilizarlos
+                // posteriormente en la plataforma
+                localStorage.setItem("usuario", JSON.stringify(datos));
+
+                // Redirigimos a la plataforma del alumno
+                window.location.href = "../menu%20alumno/index_alumno.html";
+            } else {
+
+                // Mostramos el mensaje enviado por FastAPI
+                alert(datos.detail || "Correo o contraseña incorrectos");
+
+            }
+
+        } catch (error) {
+
+            console.error("Error:", error);
+
+            alert("No se pudo conectar con el servidor.");
+
+        }
+
+    });
+
+</script>
+</body>
+</html>
+

@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal del Estudiante | Sistema Académico</title>
+
+    <!-- Archivo CSS -->
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <!-- ==========================================
+         HEADER / NAVBAR
+         ========================================== -->
+
+    <header class="navbar">
+
+        <div>
+            <h1>Portal Académico - FIEI</h1>
+            <small>Universidad Nacional Federico Villarreal</small>
+        </div>
+
+        <div class="user-info">
+
+            <p>
+                <strong>Alumno:</strong>
+                <span id="nombre-alumno">Cargando...</span>
+            </p>
+
+            <p>
+                <strong>Correo:</strong>
+                <span id="correo-alumno">Cargando...</span>
+            </p>
+
+            <p>
+                <strong>Ciclo:</strong> II |
+                <strong>Carrera:</strong> Ingeniería Informática
+            </p>
+
+            <!-- Botón cerrar sesión -->
+            <button type="button" id="btn-logout">
+                Cerrar sesión
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- ==========================================
+         CONTENEDOR PRINCIPAL
+         ========================================== -->
+
+    <div class="container">
+
+        <!-- ======================================
+             COLUMNA IZQUIERDA
+             ====================================== -->
+
+        <div class="left-column">
+
+            <!-- ==================================
+                 TARJETA DE ASISTENCIA
+                 ================================== -->
+
+            <div class="card" style="margin-bottom: 2rem;">
+
+                <h2>Registro de Asistencia Semanal</h2>
+
+                <div class="form-group">
+
+                    <label for="codigo-asistencia">
+                        Código de la Semana (Generado por el Docente):
+                    </label>
+
+                    <input
+                        type="text"
+                        id="codigo-asistencia"
+                        placeholder="Ej: 1234"
+                        maxlength="4"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="estado-asistencia">
+                        Condición:
+                    </label>
+
+                    <select id="estado-asistencia">
+
+                        <option value="A">
+                            Asistió (A)
+                        </option>
+
+                        <option value="T">
+                            Tardanza (T)
+                        </option>
+
+                        <option value="F">
+                            Falta (F)
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="btn-asistencia"
+                >
+                    Marcar Asistencia
+                </button>
+
+            </div>
+
+
+            <!-- ==================================
+                 TARJETA DE ACTIVIDADES
+                 ================================== -->
+
+            <div class="card">
+
+                <h2>
+                    Autogestión de Actividades
+                    (Semana 1 - 16)
+                </h2>
+
+
+                <div class="form-group">
+
+                    <label for="semana">
+                        Seleccione la Semana:
+                    </label>
+
+                    <select id="semana">
+
+                        <option value="1">Semana 1</option>
+                        <option value="2">Semana 2</option>
+                        <option value="3">Semana 3</option>
+                        <option value="4">Semana 4</option>
+                        <option value="5">Semana 5</option>
+                        <option value="6">Semana 6</option>
+                        <option value="7">Semana 7</option>
+                        <option value="8">Semana 8</option>
+                        <option value="9">Semana 9</option>
+                        <option value="10">Semana 10</option>
+                        <option value="11">Semana 11</option>
+                        <option value="12">Semana 12</option>
+                        <option value="13">Semana 13</option>
+                        <option value="14">Semana 14</option>
+                        <option value="15">Semana 15</option>
+                        <option value="16">Semana 16</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Tipo de evaluación -->
+
+                <div class="form-group">
+
+                    <label for="tipo-evaluacion">
+                        Tipo de Evaluación:
+                    </label>
+
+                    <select id="tipo-evaluacion">
+
+                        <option value="participacion">
+                            Nota de Participación
+                        </option>
+
+                        <option value="exposicion">
+                            Nota de Exposición
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Nota -->
+
+                <div class="form-group">
+
+                    <label for="nota-obtenida">
+                        Ingrese la Nota (0-20):
+                    </label>
+
+                    <input
+                        type="number"
+                        id="nota-obtenida"
+                        min="0"
+                        max="20"
+                        placeholder="Ej: 15"
+                    >
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="btn-notas"
+                >
+                    Registrar Nota Semanal
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- ======================================
+             COLUMNA DERECHA
+             ====================================== -->
+
+        <div class="right-column">
+
+
+            <!-- ==================================
+                 RESUMEN DE NOTAS
+                 ================================== -->
+
+            <div class="card">
+
+                <h2>
+                    Resumen de Notas Generales
+                </h2>
+
+                <p
+                    style="
+                        margin-bottom: 1rem;
+                        font-size: 0.9rem;
+                        color: #777;
+                    "
+                >
+                    El cálculo se realiza automáticamente
+                    según la ponderación establecida.
+                </p>
+
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Evaluación</th>
+
+                            <th>Peso</th>
+
+                            <th>Nota Obtenida</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>
+                                Prácticas (Promedio)
+                            </td>
+
+                            <td>
+                                40%
+                            </td>
+
+                            <td>
+                                <strong id="promedio-practicas">-</strong>
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                Examen Parcial
+                            </td>
+
+                            <td>
+                                30%
+                            </td>
+
+                            <td>
+                                <strong id="examen-parcial">-</strong>
+                            </td>
+
+                        </tr>
+
+
+                        <tr>
+
+                            <td>
+                                Examen Final
+                            </td>
+
+                            <td>
+                                30%
+                            </td>
+
+                            <td>
+                                <strong id="examen-final">-</strong>
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+
+                <div class="promedio-final">
+
+    Promedio Actual:
+
+    <span
+        id="promedio-actual"
+        style="color: #333;"
+    >
+        0.00
+    </span>
+
+</div>
+
+            </div>
+
+
+            <!-- ==================================
+                 DETALLE ACADÉMICO
+                 ================================== -->
+
+            <div
+                class="card"
+                style="margin-top: 1.5rem;"
+            >
+
+                <h2>
+                    Detalle Académico por Semana
+                </h2>
+
+
+                <table class="table-detalles">
+
+                    <thead>
+
+                        <tr>
+
+                            <th></th>
+
+                            <th>
+                                PARTICIPACIÓN
+                            </th>
+
+                            <th>
+                                EXPOSICIÓN
+                            </th>
+
+                            <th>
+                                ASISTENCIAS
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        <tr>
+                            <td>SEMANA 1</td>
+                            <td id="part-1"></td>
+                            <td id="expo-1"></td>
+                            <td id="asis-1"></td>
+                        </tr>
+
+                        <tr>
+                            <td>SEMANA 2</td>
+                            <td id="part-2"></td>
+                            <td id="expo-2"></td>
+                            <td id="asis-2"></td>
+                        </tr>
+
+                        <tr>
+                            <td>SEMANA 3</td>
+                            <td id="part-3"></td>
+                            <td id="expo-3"></td>
+                            <td id="asis-3"></td>
+                        </tr>
+
+                        <tr>
+                            <td>SEMANA 4</td>
+                            <td id="part-4"></td>
+                            <td id="expo-4"></td>
+                            <td id="asis-4"></td>
+                        </tr>
+
+                        <tr>
+                            <td>SEMANA 5</td>
+                            <td id="part-5"></td>
+                            <td id="expo-5"></td>
+                            <td id="asis-5"></td>
+                        </tr>
+
+                        <tr>
+                            <td>SEMANA 6</td>
+                            <td id="part-6"></td>
+                            <td id="expo-6"></td>
+                            <td id="asis-6"></td>
+                        </tr>
+
+                        <tr>
+                            <td>SEMANA 7</td>
+                            <td id="part-7"></td>
+                            <td id="expo-7"></td>
+                            <td id="asis-7"></td>
+                        </tr>
+
+                        <tr>
+                            <td>SEMANA 8</td>
+                            <td id="part-8"></td>
+                            <td id="expo-8"></td>
+                            <td id="asis-8"></td>
+                        </tr>
+
+                        <tr>
+                            <td>SEMANA 9</td>
+                            <td id="part-9"></td>
+                            <td id="expo-9"></td>
+                            <td id="asis-9"></td>
+                        </tr>
+
+                        <tr>
+                            <td>SEMANA 10</td>
+                            <td id="part-10"></td>
+                            <td id="expo-10"></td>
+                            <td id="asis-10"></td>
+                        </tr>
+
+                        <tr>
+                            <td>SEMANA 11</td>
+                            <td id="part-11"></td>
+                            <td id="expo-11"></td>
+                            <td id="asis-11"></td>
+                        </tr>
+
+                        <tr>
+                            <td>SEMANA 12</td>
+                            <td id="part-12"></td>
+                            <td id="expo-12"></td>
+                            <td id="asis-12"></td>
+                        </tr>
+
+                        <tr>
+                            <td>SEMANA 13</td>
+                            <td id="part-13"></td>
+                            <td id="expo-13"></td>
+                            <td id="asis-13"></td>
+                        </tr>
+
+                        <tr>
+                            <td>SEMANA 14</td>
+                            <td id="part-14"></td>
+                            <td id="expo-14"></td>
+                            <td id="asis-14"></td>
+                        </tr>
+
+                        <tr>
+                            <td>SEMANA 15</td>
+                            <td id="part-15"></td>
+                            <td id="expo-15"></td>
+                            <td id="asis-15"></td>
+                        </tr>
+
+                        <tr>
+                            <td>SEMANA 16</td>
+                            <td id="part-16"></td>
+                            <td id="expo-16"></td>
+                            <td id="asis-16"></td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         NOTIFICACIONES
+         ========================================== -->
+
+    <div id="toast-container"></div>
+
+
+    <!-- ==========================================
+         JAVASCRIPT
+         ========================================== -->
+
+    <script>
+
+
+        // ==========================================
+        // COMPROBAR SESIÓN
+        // ==========================================
+
+        const usuarioGuardado =
+            localStorage.getItem("usuario");
+
+
+        // Si NO existe usuario guardado,
+        // significa que no inició sesión.
+
+        if (!usuarioGuardado) {
+
+            window.location.href = "../login/indexAPP.html";
+
+        }
+
+
+        // Si existe una sesión
+
+        else {
+
+            try {
+
+                const usuario =
+                    JSON.parse(usuarioGuardado);
+
+
+                // Mostrar nombre
+
+                document.getElementById(
+                    "nombre-alumno"
+                ).textContent =
+                    usuario.nombre || "Usuario";
+
+
+                // Mostrar correo
+
+                document.getElementById(
+                    "correo-alumno"
+                ).textContent =
+                    usuario.correo || "";
+
+            }
+
+            catch (error) {
+
+                console.error(
+                    "Error al leer los datos del usuario:",
+                    error
+                );
+
+                // Si los datos están dañados,
+                // eliminar sesión y volver al login.
+
+                localStorage.removeItem("usuario");
+
+                window.location.href = "../login/";
+
+            }
+
+        }
+
+
+
+        // ==========================================
+        // CERRAR SESIÓN
+        // ==========================================
+
+        document
+            .getElementById("btn-logout")
+            .addEventListener("click", function() {
+
+                // Eliminar sesión
+
+                localStorage.removeItem("usuario");
+
+
+                // Volver al login
+
+                window.location.href = "../login/indexAPP.html";
+
+            });
+
+
+
+        // ==========================================
+        // FUNCIÓN DE NOTIFICACIONES
+        // ==========================================
+
+        function mostrarNotificacion(mensaje) {
+
+            const contenedor =
+                document.getElementById(
+                    "toast-container"
+                );
+
+
+            const toast =
+                document.createElement("div");
+
+
+            toast.classList.add("toast");
+
+
+            toast.textContent = mensaje;
+
+
+            contenedor.appendChild(toast);
+
+
+            setTimeout(() => {
+
+                toast.remove();
+
+            }, 3300);
+
+        }
+
+
+
+// ==========================================
+// MARCAR ASISTENCIA POR SEMANA
+// ==========================================
+
+const codigosSemana = {
+    "4829": 1,
+    "7153": 2,
+    "3902": 3,
+    "8410": 4,
+    "6291": 5,
+    "1048": 6,
+    "9357": 7,
+    "2764": 8,
+    "8132": 9,
+    "4390": 10,
+    "6925": 11,
+    "1578": 12,
+    "9043": 13,
+    "3217": 14,
+    "7861": 15,
+    "5086": 16
+};
+
+
+// ==========================================
+// MARCAR ASISTENCIA
+// ==========================================
+
+document
+    .getElementById("btn-asistencia")
+    .addEventListener(
+        "click",
+        async function() {
+
+            // ==========================================
+            // OBTENER USUARIO DE LA SESIÓN
+            // ==========================================
+
+            const usuarioGuardado =
+                localStorage.getItem("usuario");
+
+
+            if (!usuarioGuardado) {
+
+                mostrarNotificacion(
+                    "⚠️ No hay una sesión iniciada."
+                );
+
+                return;
+            }
+
+
+            const usuario =
+                JSON.parse(usuarioGuardado);
+
+
+            // ==========================================
+            // OBTENER CÓDIGO DEL ALUMNO
+            // ==========================================
+
+            const codigoAlumno =
+                usuario.codigo;
+
+
+            if (!codigoAlumno) {
+
+                mostrarNotificacion(
+                    "⚠️ No se encontró el código del alumno."
+                );
+
+                return;
+            }
+
+
+            // ==========================================
+            // OBTENER CÓDIGO DE LA SEMANA
+            // ==========================================
+
+            const codigo =
+                document
+                    .getElementById("codigo-asistencia")
+                    .value
+                    .trim();
+
+
+            // ==========================================
+            // OBTENER CONDICIÓN
+            // ==========================================
+
+            const estado =
+                document
+                    .getElementById("estado-asistencia")
+                    .value;
+
+
+            // ==========================================
+            // BUSCAR LA SEMANA
+            // ==========================================
+
+            const semana =
+                codigosSemana[codigo];
+
+
+            // ==========================================
+            // COMPROBAR CÓDIGO
+            // ==========================================
+
+            if (!semana) {
+
+                mostrarNotificacion(
+                    "⚠️ El código de la semana no es válido."
+                );
+
+                return;
+            }
+
+
+            // ==========================================
+            // ENVIAR ASISTENCIA A FASTAPI
+            // ==========================================
+
+            try {
+
+                const respuesta =
+                    await fetch(
+                        "http://127.0.0.1:8000/api/asistencia",
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+
+                            body: JSON.stringify({
+
+                                codigo_alumno:
+                                    codigoAlumno,
+
+                                codigo_semana:
+                                    codigo,
+
+                                estado:
+                                    estado
+                            })
+                        }
+                    );
+
+
+                // ==========================================
+                // LEER RESPUESTA DEL SERVIDOR
+                // ==========================================
+
+                const resultado =
+                    await respuesta.json();
+
+
+                // ==========================================
+                // SI FASTAPI DEVUELVE ERROR
+                // ==========================================
+
+                if (!respuesta.ok) {
+
+                    mostrarNotificacion(
+                        "⚠️ " +
+                        (
+                            resultado.detail ||
+                            "No se pudo registrar la asistencia."
+                        )
+                    );
+
+                    return;
+                }
+
+
+                // ==========================================
+                // ACTUALIZAR TABLA DEL HTML
+                // ==========================================
+
+                const celdaAsistencia =
+                    document.getElementById(
+                        `asis-${semana}`
+                    );
+
+
+                if (celdaAsistencia) {
+
+                    celdaAsistencia.textContent =
+                        estado;
+
+                }
+
+
+                // ==========================================
+                // LIMPIAR CÓDIGO
+                // ==========================================
+
+                document
+                    .getElementById(
+                        "codigo-asistencia"
+                    )
+                    .value = "";
+
+
+                // ==========================================
+                // MENSAJE DE ÉXITO
+                // ==========================================
+
+                mostrarNotificacion(
+                    `✅ Asistencia registrada en la Semana ${semana}`
+                );
+
+
+            } catch (error) {
+
+                console.error(
+                    "Error al registrar asistencia:",
+                    error
+                );
+
+
+                mostrarNotificacion(
+                    "❌ No se pudo conectar con el servidor."
+                );
+
+            }
+
+        }
+    );
+
+
+
+
+// ==========================================
+// REGISTRAR NOTA
+// ==========================================
+
+document
+    .getElementById("btn-notas")
+    .addEventListener(
+        "click",
+        async function() {
+
+            // ==========================================
+            // OBTENER USUARIO
+            // ==========================================
+
+            const usuarioGuardado =
+                localStorage.getItem("usuario");
+
+            if (!usuarioGuardado) {
+
+                mostrarNotificacion(
+                    "⚠️ No hay una sesión iniciada."
+                );
+
+                return;
+            }
+
+            const usuario =
+                JSON.parse(usuarioGuardado);
+
+            const codigoAlumno =
+                usuario.codigo;
+
+            if (!codigoAlumno) {
+
+                mostrarNotificacion(
+                    "⚠️ No se encontró el código del alumno."
+                );
+
+                return;
+            }
+
+
+            // ==========================================
+            // OBTENER DATOS DEL FORMULARIO
+            // ==========================================
+
+            const semana =
+                document.getElementById(
+                    "semana"
+                ).value;
+
+            const tipo =
+                document.getElementById(
+                    "tipo-evaluacion"
+                ).value;
+
+            const nota =
+                document.getElementById(
+                    "nota-obtenida"
+                ).value;
+
+
+            // ==========================================
+            // VALIDAR NOTA
+            // ==========================================
+
+            if (nota === "") {
+
+                mostrarNotificacion(
+                    "⚠️ Ingrese una nota."
+                );
+
+                return;
+            }
+
+
+            const notaNumero =
+                Number(nota);
+
+
+            if (
+                isNaN(notaNumero) ||
+                notaNumero < 0 ||
+                notaNumero > 20
+            ) {
+
+                mostrarNotificacion(
+                    "⚠️ La nota debe estar entre 0 y 20."
+                );
+
+                return;
+            }
+
+
+            // ==========================================
+            // ENVIAR NOTA A FASTAPI
+            // ==========================================
+
+            try {
+
+                const respuesta =
+                    await fetch(
+                        "http://127.0.0.1:8000/api/notas",
+                        {
+                            method: "POST",
+
+                            headers: {
+                                "Content-Type": "application/json"
+                            },
+
+                            body: JSON.stringify({
+
+                                codigo_alumno:
+                                    codigoAlumno,
+
+                                semana:
+                                    semana,
+
+                                tipo:
+                                    tipo,
+
+                                nota:
+                                    notaNumero
+
+                            })
+                        }
+                    );
+
+
+                // ==========================================
+                // LEER RESPUESTA
+                // ==========================================
+
+                const resultado =
+                    await respuesta.json();
+
+
+                // ==========================================
+                // SI FASTAPI DEVUELVE ERROR
+                // ==========================================
+
+                if (!respuesta.ok) {
+
+                    mostrarNotificacion(
+                        "⚠️ " +
+                        (
+                            resultado.detail ||
+                            "No se pudo registrar la nota."
+                        )
+                    );
+
+                    return;
+                }
+
+
+                // ==========================================
+                // ACTUALIZAR TABLA
+                // ==========================================
+
+                const idCelda =
+                    tipo === "participacion"
+                        ? `part-${semana}`
+                        : `expo-${semana}`;
+
+
+                const celdaNota =
+                    document.getElementById(
+                        idCelda
+                    );
+
+
+                if (celdaNota) {
+
+                    celdaNota.textContent =
+                        notaNumero;
+
+                }
+
+
+                // ==========================================
+                // LIMPIAR INPUT
+                // ==========================================
+
+                document.getElementById(
+                    "nota-obtenida"
+                ).value = "";
+
+
+                // ==========================================
+                // MENSAJE
+                // ==========================================
+
+                const textoEvaluacion =
+                    tipo === "participacion"
+                        ? "Participación"
+                        : "Exposición";
+
+
+                mostrarNotificacion(
+                    `✅ Nota de ${textoEvaluacion} registrada en la Semana ${semana}`
+                );
+
+
+            } catch (error) {
+
+                console.error(
+                    "Error al registrar la nota:",
+                    error
+                );
+
+
+                mostrarNotificacion(
+                    "❌ No se pudo conectar con el servidor."
+                );
+
+            }
+
+        }
+    );
+
+
+// ==========================================
+// CARGAR ASISTENCIAS GUARDADAS
+// ==========================================
+
+async function cargarAsistencias() {
+
+    const usuarioGuardado =
+        localStorage.getItem("usuario");
+
+
+    if (!usuarioGuardado) {
+        return;
+    }
+
+
+    const usuario =
+        JSON.parse(usuarioGuardado);
+
+
+    const codigoAlumno =
+        usuario.codigo;
+
+
+    if (!codigoAlumno) {
+        return;
+    }
+
+
+    try {
+
+        const respuesta =
+            await fetch(
+                `http://127.0.0.1:8000/api/asistencia/${codigoAlumno}`
+            );
+
+
+        if (!respuesta.ok) {
+
+            console.log(
+                "No se encontraron asistencias guardadas."
+            );
+
+            return;
+        }
+
+
+        const asistencias =
+            await respuesta.json();
+
+
+        for (
+            let semana = 1;
+            semana <= 16;
+            semana++
+        ) {
+
+            const estado =
+                asistencias[
+                    `sem_${semana}`
+                ];
+
+
+            const celda =
+                document.getElementById(
+                    `asis-${semana}`
+                );
+
+
+            if (
+                celda &&
+                estado !== null &&
+                estado !== undefined
+            ) {
+
+                celda.textContent =
+                    estado;
+
+            }
+
+        }
+
+
+    } catch (error) {
+
+        console.error(
+            "Error al cargar las asistencias:",
+            error
+        );
+
+    }
+}
+
+
+// ==========================================
+// CARGAR NOTAS GUARDADAS
+// ==========================================
+
+async function cargarNotas() {
+
+    const usuarioGuardado =
+        localStorage.getItem("usuario");
+
+
+    if (!usuarioGuardado) {
+        return;
+    }
+
+
+    const usuario =
+        JSON.parse(usuarioGuardado);
+
+
+    const codigoAlumno =
+        usuario.codigo;
+
+
+    if (!codigoAlumno) {
+        return;
+    }
+
+
+    try {
+
+        const respuesta =
+            await fetch(
+                `http://127.0.0.1:8000/api/notas/${codigoAlumno}`
+            );
+
+
+        if (!respuesta.ok) {
+
+            console.log(
+                "No se encontraron notas guardadas."
+            );
+
+            return;
+        }
+
+
+        const notas =
+            await respuesta.json();
+
+
+        // ==========================================
+        // CARGAR PARTICIPACIÓN
+        // ==========================================
+
+        for (
+            let semana = 1;
+            semana <= 16;
+            semana++
+        ) {
+
+            const nota =
+                notas.participacion[
+                    `sem_${semana}`
+                ];
+
+
+            const celda =
+                document.getElementById(
+                    `part-${semana}`
+                );
+
+
+            if (
+                celda &&
+                nota !== null &&
+                nota !== undefined
+            ) {
+
+                celda.textContent =
+                    nota;
+
+            }
+
+        }
+
+
+        // ==========================================
+        // CARGAR EXPOSICIÓN
+        // ==========================================
+
+        for (
+            let semana = 1;
+            semana <= 16;
+            semana++
+        ) {
+
+            const nota =
+                notas.exposicion[
+                    `sem_${semana}`
+                ];
+
+
+            const celda =
+                document.getElementById(
+                    `expo-${semana}`
+                );
+
+
+            if (
+                celda &&
+                nota !== null &&
+                nota !== undefined
+            ) {
+
+                celda.textContent =
+                    nota;
+
+            }
+
+        }
+
+
+    } catch (error) {
+
+        console.error(
+            "Error al cargar las notas:",
+            error
+        );
+
+    }
+}
+
+
+// ==========================================
+// EJECUTAR AL CARGAR LA PÁGINA
+// ==========================================
+
+cargarAsistencias();
+cargarNotas();
+cargarResumen();
+
+// ==========================================
+// CARGAR RESUMEN ACADÉMICO
+// ==========================================
+
+async function cargarResumen() {
+
+    const usuarioGuardado =
+        localStorage.getItem("usuario");
+
+    if (!usuarioGuardado) {
+        return;
+    }
+
+    const usuario =
+        JSON.parse(usuarioGuardado);
+
+    const codigoAlumno =
+        usuario.codigo;
+
+    if (!codigoAlumno) {
+        return;
+    }
+
+    try {
+
+        const respuesta =
+            await fetch(
+                `http://127.0.0.1:8000/api/resumen/${codigoAlumno}`
+            );
+
+        if (!respuesta.ok) {
+
+            console.log(
+                "No se pudo cargar el resumen académico."
+            );
+
+            return;
+        }
+
+        const resumen =
+            await respuesta.json();
+
+
+        // ==========================================
+        // MOSTRAR PROMEDIO DE PRÁCTICAS
+        // ==========================================
+
+        const promedioPracticas =
+            document.getElementById(
+                "promedio-practicas"
+            );
+
+        if (
+            promedioPracticas &&
+            resumen.promedio_practicas !== null
+        ) {
+
+            promedioPracticas.textContent =
+                Number(
+                    resumen.promedio_practicas
+                ).toFixed(2);
+
+        }
+
+
+        // ==========================================
+        // MOSTRAR EXAMEN PARCIAL
+        // ==========================================
+
+        const examenParcial =
+            document.getElementById(
+                "examen-parcial"
+            );
+
+        if (
+            examenParcial &&
+            resumen.exm_parcial !== null
+        ) {
+
+            examenParcial.textContent =
+                Number(
+                    resumen.exm_parcial
+                ).toFixed(2);
+
+        }
+
+
+        // ==========================================
+        // MOSTRAR EXAMEN FINAL
+        // ==========================================
+
+        const examenFinal =
+            document.getElementById(
+                "examen-final"
+            );
+
+        if (
+            examenFinal &&
+            resumen.exm_final !== null
+        ) {
+
+            examenFinal.textContent =
+                Number(
+                    resumen.exm_final
+                ).toFixed(2);
+
+        }
+
+
+        // ==========================================
+        // MOSTRAR PROMEDIO ACTUAL
+        // ==========================================
+
+        const promedioActual =
+            document.getElementById(
+                "promedio-actual"
+            );
+
+        if (
+            promedioActual &&
+            resumen.promedio_actual !== null
+        ) {
+
+            promedioActual.textContent =
+                Number(
+                    resumen.promedio_actual
+                ).toFixed(2);
+
+        }
+
+    } catch (error) {
+
+        console.error(
+            "Error al cargar el resumen académico:",
+            error
+        );
+
+    }
+}
+
+</script>
+
+</body>
+</html>

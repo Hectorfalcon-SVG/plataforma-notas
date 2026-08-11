@@ -1,0 +1,213 @@
+/* Paleta de colores y variables */
+:root {
+    --primary-blue: #0056b3;
+    --hover-blue: #004494;
+    --bg-color: #f0f4f8;
+    --card-bg: #ffffff;
+    --text-dark: #333;
+    --text-light: #777;
+    --border-color: #e1e8ed;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+}
+
+/* Barra de navegación superior */
+.navbar {
+    background-color: var(--primary-blue);
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.navbar h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.user-info {
+    font-size: 0.9rem;
+    text-align: right;
+}
+
+/* Contenedor principal estilo Grid */
+.container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+/* Estilos de las Tarjetas (Cards) */
+.card {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    border: 1px solid var(--border-color);
+}
+
+.card h2 {
+    color: var(--primary-blue);
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+    border-bottom: 2px solid var(--bg-color);
+    padding-bottom: 0.5rem;
+}
+
+/* Formularios y Botones */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: 0.9rem;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+button {
+    background-color: var(--primary-blue);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    width: 100%;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background-color: var(--hover-blue);
+}
+
+/* Tablas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+th, td {
+    text-align: left;
+    padding: 0.8rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+.promedio-final {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--primary-blue);
+    text-align: right;
+    margin-top: 1rem;
+}
+
+/* Responsividad para móviles */
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Contenedor de Notificaciones (Toasts) */
+#toast-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    background-color: #28a745; /* Verde de éxito */
+    color: white;
+    padding: 15px 20px;
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    font-size: 0.95rem;
+    font-weight: 500;
+    /* Animación inicial oculta a la derecha */
+    opacity: 0;
+    transform: translateX(100%);
+    /* Entra en 0.3s, se mantiene, y sale a los 3 segundos */
+    animation: slideIn 0.3s forwards, fadeOut 0.3s forwards 3s; 
+}
+
+@keyframes slideIn {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+}
+
+/* --- ESTILOS PARA LA NUEVA TABLA DE DETALLES --- */
+.table-detalles {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+
+.table-detalles th, 
+.table-detalles td {
+    border: 1px solid #ccc; /* Bordes de la cuadrícula */
+    padding: 8px;
+    text-align: center; /* Centra las notas y las "A"/"T"/"F" */
+}
+
+.table-detalles th {
+    background-color: #f8f9fa;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+}
+
+/* Estilo específico para la primera columna (SEMANA 1, SEMANA 2...) */
+.table-detalles td:first-child {
+    text-align: center;
+    font-weight: bold;
+    font-size: 0.8rem;
+    background-color: #fafafa;
+}
